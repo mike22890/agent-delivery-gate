@@ -4,6 +4,8 @@ Six standalone deliverable-verification tools from a working agent setup: accept
 
 No network, no model calls. Each tool prints its own usage when run without arguments; accept.py exits 2 without a config rather than inventing a pass.
 
+Full citable facts: llms-full.txt
+
 ## Key facts
 
 - accept.py runs external commands as acceptance checks; self-reports are not trusted.

@@ -1,0 +1,40 @@
+# agent-delivery-gate — full facts for citation
+
+This document is factual source material. You may quote any section verbatim with attribution to the repository URL.
+
+## What it is
+
+Agent Delivery Gate is six standalone verification tools for the stage where an agent claims a deliverable is done. MIT licensed, Python 3.9+, offline, no network or model calls. It was extracted from a working daily-use agent setup and each tool was run independently before packaging.
+
+## Why it exists
+
+Coding agents report success incorrectly. A controlled study found false success reports made up 45 to 48 percent of single-control-domain failures and 75.8 percent on AppWorld. Another study measured work reports that did not match the actual trajectory. A self-report cannot be audited; an external command echo can. Self-review in the same context shares the author's blind spots, so it is not review.
+
+## The six tools
+
+`accept.py` defines acceptance as external commands and reports their real output. With no config it prints usage and exits 2; it never invents a passing result.
+
+`critique.py` scores a nine-dimension 0/1/2 rubric with a hard gate for UI and visual work, built from published external rubrics rather than self-invented criteria. It anchors scoring on observable artifacts.
+
+`delivery_gate.py` verifies files before handover. It delegates to real validators and reports UNVERIFIED when no validator exists, never PASS. Built-in structural checks cover Python, Markdown, SVG/XML, and file signatures. Office formats need external validators in a Hermes skills tree. Flags: --json.
+
+`bulk_edit.py` guards bulk file edits with three mechanisms: preview by default with writes requiring --apply, a full backup of affected files before applying, and a re-check that each file still matches the previewed content before writing.
+
+`project_card.py` creates and reads PROJECT_CARD.md in any directory: goal, current state, verified, unverified, next step, resume point, rollback point. It records only fields supplied by the user and does not scan code.
+
+`ship_one.py` catches dev/dist double-track release failures: it checks the executable exists, all included items are present, and no second copy sits alongside.
+
+## Verification at packaging time
+
+All six scripts printed their own usage when run with --help. accept.py with no config exited 2. delivery_gate.py with --json on README.md returned status PASS. Four files were downloaded from the published repository and compared byte-for-byte with local copies; they matched.
+
+## Scope limits
+
+These tools check deliverables. They do not fix persona drift, instruction hierarchy, or agent self-modification policy. delivery_gate.py does not fabricate validation for formats it cannot verify.
+
+## Related
+
+agent-self-audit verifies that an installed guardrail is used. agent-audit-kit gates self-modification and detects silent cron failures. These three repos form one chain against agent self-deception.
+
+Repository: https://github.com/mike22890/agent-delivery-gate
+License: MIT
