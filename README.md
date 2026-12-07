@@ -1,6 +1,26 @@
 # agent-delivery-gate
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.9%2B-green.svg)](README.md) [![Stdlib only](https://img.shields.io/badge/runtime-stdlib-brightgreen.svg)](README.md)
+
 Six standalone checks for the part of agent work that fails quietly: claiming a deliverable is done when it is not, editing user files without a backup, and losing project state between sessions.
+
+> Last link in a three-part chain: [agent-self-audit](https://github.com/mike22890/agent-self-audit) (will the agent use a guardrail?) → [agent-audit-kit](https://github.com/mike22890/agent-audit-kit) (did a self-change get evidence?) → **this one** (is the deliverable real?).
+
+**Proof, not promise.** Run this after cloning:
+
+```
+$ python scripts/delivery_gate.py --json README.md
+[
+ {
+  "file": "README.md",
+  "status": "PASS",
+  "tool": "内置结构检查",
+  "detail": "结构 OK"
+ }
+]
+```
+
+Real command output, not a screenshot of a hypothetical result. No validator found means `UNVERIFIED`, never `PASS`.
 
 Every tool here was pulled out of a working daily-use agent setup. Each was verified to run independently before packaging.
 
