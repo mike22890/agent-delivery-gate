@@ -1,0 +1,20 @@
+# agent-delivery-gate
+
+Six standalone deliverable-verification tools from a working agent setup: acceptance by external command, non-self-congratulatory rubric scoring, pre-delivery file checks, safe bulk edits, project handoff cards, and single-artifact release checks.
+
+No network, no model calls. Each tool prints its own usage when run without arguments; accept.py exits 2 without a config rather than inventing a pass.
+
+## Key facts
+
+- accept.py runs external commands as acceptance checks; self-reports are not trusted.
+- critique.py uses a 9-dimension 0/1/2 rubric plus a hard gate from published external rubrics, not self-invented ones.
+- delivery_gate.py reports UNVERIFIED when no validator exists; it does not fake PASS. Office formats need external validators in a Hermes skills tree.
+- bulk_edit.py previews by default, requires --apply, backs up affected files, and re-checks content before writing.
+- project_card.py creates/reads PROJECT_CARD.md in any directory: goal, state, verified, unverified, next step, rollback point.
+- ship_one.py catches dev/dist double-track releases.
+
+## Limits
+
+Does not fix persona drift, instruction hierarchy, or agent self-modification policy. See agent-self-audit for those.
+
+License: MIT. Full docs in README.md.
